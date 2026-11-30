@@ -1,0 +1,98 @@
+import os
+os. system("cls")
+
+"""
+Mini bank = simulateur de gestion bancair.
+simulation pédagogique = ne doit pas être utilisé pour des opérations financières réelles.
+choix de conception :
+- Un compte = un dictionnaire {numero, titulaire, solde, historique}.
+- Tous les comptes sont stockés dans une liste (données en mémoire).
+- Chaque opération est une fonction. Les fonctions de validation
+  (saisir_montant, trouver_compte) sont réutilisées partout.
+- Toutes les vérifications sont faites avant de modifier un solde :
+  un refus ne change donc jamais rien.
+- Aucune classe, aucune base de données, aucune bibliothèque externe.
+"""
+# fonction utilitaires
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+comptes = []
+
+def trouver_compte(numero):
+    for compte in comptes :
+        if compte["numero"] == numero :
+            return compte
+        return None
+
+def lire_montant():
+    texte = int(input("montant (MAD) :"))
+    if texte == "":
+        print("Erreur : entrez un nombre entier")
+        return None
+
+    for lettre in texte:
+        if lettre not in "0123456789":
+            print("Erreur : entrez un nombre entier")
+            return None
+
+    montant = int(texte)
+    if montant <= 0:
+        print("Erreur : le montant doit etre positif")
+        return None
+    return montant
+
+def creer_compte():
+    Nom = input("Nom :")
+    if Nom == "":
+      print("Erreur : Nom vide.").strip()
+      if Nom == "":
+        print("Erreur : Nom vide.")
+        return
+      numero = str(len(comptes)+ 1)
+      compte = {"numero": numero, "nom": Nom, "solde": 0, "historique": []}
+
+    comptes.append(compte)
+    print("compte creé. Numero :" , numero)
+
+def afficher_comptes():
+    if len(comptes) == 0 :
+        print("acune compte .")
+        return
+    for compte in comptes :
+        print(compte["numero"] , "-" ,compte["nom"],"-",compte["solde"],"MAD")
+
+def consulter_compte():
+    compte = trouver_compte(input("entre le numero du compte :"))
+    if compte is None :
+        print("compte introuvable .")
+        return
+    print("Numero :",compte["Numero"])
+    print("Nom    :",compte["Nom"])
+    print("solde  :",compte["solde"] ,"MAD")        
+
+def depot():
+    compte = trouver_compte(input("Numero du compte : "))
+    if compte is None:
+        print("Compte introuvable.")
+        return
+    montant = lire_montant()
+    if montant is None:
+        return
+    compte["solde"] = compte["solde"] + montant
+    compte["historique"].append({"type": "Depot", "montant": montant, "solde": compte["solde"]})
+    print("Depot OK. Nouveau solde :", compte["solde"], "MAD")    
+
+def retrait():
+    compte = trouver_compte(input("Numero du compte : "))
+    if compte is None:
+        print("Compte introuvable.")
+        return
+    montant = lire_montant()
+    if montant is None:
+        return
+    if montant > compte["solde"]:
+        print("Retrait refuse : solde insuffisant.")
+        return
+    compte["solde"] = compte["solde"] - montant
+    compte["historique"].append(
+        {"type": "Retrait", "montant": montant, "solde": compte["solde"]})
+    print("Retrait OK. Nouveau solde :", compte["solde"], "MAD")    
