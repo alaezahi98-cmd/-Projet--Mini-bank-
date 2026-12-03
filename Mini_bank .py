@@ -24,17 +24,17 @@ def trouver_compte(numero):
         return None
 
 def lire_montant():
-    texte = int(input("montant (MAD) :"))
-    if texte == "":
+    montant= int(input("montant (MAD) :"))
+    if montant == "":
         print("Erreur : entrez un nombre entier")
         return None
 
-    for lettre in texte:
-        if lettre not in "0123456789":
-            print("Erreur : entrez un nombre entier")
-            return None
+  
+    if montant not in "0123456789":
+        print("Erreur : entrez un nombre entier")
+        return None
 
-    montant = int(texte)
+    montant = int(montant)
     if montant <= 0:
         print("Erreur : le montant doit etre positif")
         return None
@@ -95,4 +95,38 @@ def retrait():
     compte["solde"] = compte["solde"] - montant
     compte["historique"].append(
         {"type": "Retrait", "montant": montant, "solde": compte["solde"]})
-    print("Retrait OK. Nouveau solde :", compte["solde"], "MAD")    
+    print("Retrait OK. Nouveau solde :", compte["solde"], "MAD")  
+
+def virement():
+    source = trouver_compte(input("Compte qui envoie : "))
+    destination = trouver_compte(input("Compte qui recoit : "))
+    if source is None or destination is None:
+        print("Un des comptes est introuvable.")
+        return
+    if source == destination:
+        print("Les deux comptes doivent etre differents.")
+        return
+    def virement():
+        source = trouver_compte(input("Compte qui envoie : "))
+        destination = trouver_compte(input("Compte qui recoit : "))
+        if source is None or destination is None:
+          print("Un des comptes est introuvable.")
+        return
+    montant=lire_montant
+    if source == destination:
+        print("Les deux comptes doivent etre differents.")
+        return
+    montant=lire_montant
+    if montant is None:
+        return
+    if montant < 0 :
+         print("Erreur : le montant doit etre positif")
+         return
+    if montant >source["soled"]:
+        print("Virement refuse : solde insuffisant.")
+        return
+    source["solde"] = source["solde"] - montant
+    destination["solde"] = destination["solde"] + montant
+    source["historique"].append({"type":"virement envoye" , "montant":montant ,"solde":source["solde"]})
+    destination["historique"].append({"type":"virement recu" ,"montant":montant ,"solde":destination["solde"]})
+    print("virement ok.")
