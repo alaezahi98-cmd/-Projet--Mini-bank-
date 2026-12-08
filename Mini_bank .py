@@ -130,3 +130,36 @@ def virement():
     source["historique"].append({"type":"virement envoye" , "montant":montant ,"solde":source["solde"]})
     destination["historique"].append({"type":"virement recu" ,"montant":montant ,"solde":destination["solde"]})
     print("virement ok.")
+
+def consulter_historique():
+    numero = input("Numero du compte : ")
+    compte = trouver_compte(numero)
+    if compte is None:
+        print("Compte introuvable.")
+        return
+
+    print("Historique de", compte["nom"], "(Numero", compte["numero"], "):")
+    if len(compte["historique"]) == 0:
+        print("Aucune operation.")
+        return
+
+    for opération in compte["historique"]:
+        print( opération["type"], ":", opération["montant"], "MAD" "/" "Solde apres :", opération["solde"], "MAD")
+
+def afficher_statistiques():
+    nb_comptes = len(comptes)
+    if nb_comptes == 0:
+        print("Nombre de comptes : 0")
+        print("Somme des soldes : 0 MAD")
+        print("Compte au solde maximal : aucun")
+        return
+    somme = 0
+    compte_max = comptes[0]
+    for compte in comptes:
+        somme = somme + compte["solde"]
+        if compte["solde"] > compte_max["solde"]:
+            compte_max = compte
+
+    print("Nombre de comptes :", nb_comptes)
+    print("Somme des soldes :", somme, "MAD")
+    print("Compte au solde maximal :", compte_max["numero"], "-", compte_max["nom"], "(", compte_max["solde"], "MAD )")        
