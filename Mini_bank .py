@@ -44,12 +44,9 @@ def creer_compte():
     Nom = input("Nom :")
     if Nom == "":
       print("Erreur : Nom vide.").strip()
-      if Nom == "":
-        print("Erreur : Nom vide.")
-        return
-      numero = str(len(comptes)+ 1)
-      compte = {"numero": numero, "nom": Nom, "solde": 0, "historique": []}
-
+      return
+    numero = str(len(comptes)+ 1)
+    compte = {"numero": numero, "nom": Nom, "solde": 0, "historique": []}
     comptes.append(compte)
     print("compte creé. Numero :" , numero)
 
@@ -106,16 +103,6 @@ def virement():
     if source == destination:
         print("Les deux comptes doivent etre differents.")
         return
-    def virement():
-        source = trouver_compte(input("Compte qui envoie : "))
-        destination = trouver_compte(input("Compte qui recoit : "))
-        if source is None or destination is None:
-          print("Un des comptes est introuvable.")
-        return
-    montant=lire_montant
-    if source == destination:
-        print("Les deux comptes doivent etre differents.")
-        return
     montant=lire_montant
     if montant is None:
         return
@@ -144,7 +131,7 @@ def consulter_historique():
         return
 
     for opération in compte["historique"]:
-        print( opération["type"], ":", opération["montant"], "MAD" "/" "Solde apres :", opération["solde"], "MAD")
+        print( opération["type"], ":", opération["montant"], "MAD" "/" ,"Solde apres :", opération["solde"], "MAD")
 
 def afficher_statistiques():
     nb_comptes = len(comptes)
