@@ -162,4 +162,42 @@ def afficher_statistiques():
 
     print("Nombre de comptes :", nb_comptes)
     print("Somme des soldes :", somme, "MAD")
-    print("Compte au solde maximal :", compte_max["numero"], "-", compte_max["nom"], "(", compte_max["solde"], "MAD )")        
+    print("Compte au solde maximal :", compte_max["nom"], "(", compte_max["solde"], "MAD )")     
+
+def afficher_menu():
+    print("======Mini bank======") 
+    print("1. Créer un compte")
+    print("2. Afficher les comptes")
+    print("3. Consulter un compte")      
+    print("4. Effectuer un dépôt")
+    print("5. Effectuer un retrait")
+    print("6. Effectuer un virement")
+    print("7. Consulter l’historique")
+    print("8. Afficher les statistiques")
+    print("8. Afficher les statistiques")
+    print("9. Quitter")
+
+
+while choix != "9" :
+    afficher_menu()
+    choix = input("votre choix :").strip()
+    if choix == "1":
+        creer_compte ()
+    elif choix == "2":
+        afficher_menu () 
+    elif choix == "3":
+        consulter_compte()
+    elif choix == "4":
+        depot() 
+    elif choix == "5":
+        retrait()
+    elif choix == "6":
+        virement()
+    elif choix == "7":
+        consulter_historique()
+    elif choix == "8":
+        afficher_statistiques()
+    elif choix == "9":
+        print("Au revoire.")
+    else:
+        print("Choix invalide : tapez un nombre de 1 à 9.")                      
