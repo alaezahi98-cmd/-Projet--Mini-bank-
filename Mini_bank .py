@@ -41,7 +41,7 @@ def lire_montant():
     return montant
 
 def creer_compte():
-    Nom = input("Nom :")
+    Nom = input("Nom :").strip()
     if Nom == "":
       print("Erreur : Nom vide.").strip()
       return
@@ -62,8 +62,8 @@ def consulter_compte():
     if compte is None :
         print("compte introuvable .")
         return
-    print("Numero :",compte["Numero"])
-    print("Nom    :",compte["Nom"])
+    print("numero :",compte["numero"])
+    print("nom    :",compte["nom"])
     print("solde  :",compte["solde"] ,"MAD")        
 
 def depot():
@@ -103,7 +103,7 @@ def virement():
     if source == destination:
         print("Les deux comptes doivent etre differents.")
         return
-    montant=lire_montant
+    montant=lire_montant()
     if montant is None:
         return
     if montant < 0 :
@@ -161,17 +161,16 @@ def afficher_menu():
     print("6. Effectuer un virement")
     print("7. Consulter l’historique")
     print("8. Afficher les statistiques")
-    print("8. Afficher les statistiques")
     print("9. Quitter")
 
-
+choix = ""
 while choix != "9" :
     afficher_menu()
     choix = input("votre choix :").strip()
     if choix == "1":
         creer_compte ()
     elif choix == "2":
-        afficher_menu () 
+        afficher_comptes () 
     elif choix == "3":
         consulter_compte()
     elif choix == "4":
@@ -185,6 +184,6 @@ while choix != "9" :
     elif choix == "8":
         afficher_statistiques()
     elif choix == "9":
-        print("Au revoire.")
+        print("Au revoir.")
     else:
         print("Choix invalide : tapez un nombre de 1 à 9.")                      
